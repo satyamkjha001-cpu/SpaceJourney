@@ -1,0 +1,7 @@
+// home, small and round. uA.x how close
+vec3 g(vec3 p){return ry(rz(p,.35),uT*.10+uB.x);}
+void setup(){if(length(cross(uRo,gR))>1.95){for(int i=0;i<23;i++)D[i]=vec3(9.);return;}for(int i=0;i<16;i++){vec3 k=dirn(float(i),16.);D[i]=k;if(fbm(k*1.216+3.1,4)<.06)D[i]=vec3(0);}for(int i=0;i<7;i++)D[16+i]=dirn(float(i)+.5,7.)*1.60;}
+vec2 map(vec3 p){float l=length(p);if(l>2.1)return vec2(l-1.85,1);vec3 q=g(p);vec2 r=vec2((l-1.335)*.85,1);if(l<1.42){float s=smoothstep(.0,.05,fbm(q*.95+3.1,4));r.x=(l-1.28-.055*s)*.85;}for(int i=0;i<16;i++){vec3 k=D[i];if(dot(q,k)<l*.93)continue;r=U(r,vec2(cap(q,k*1.30,k*1.55,.075,.008),2));}
+ vec3 c=ry(p,uT*.16+2.);for(int i=0;i<7;i++){vec3 k=D[16+i];float d=length(c-k)-.15;if(d>.45){r=U(r,vec2(d-.2,3));continue;}vec3 t=normalize(cross(k,vec3(0,1,0)));d=smin(d,length(c-k*.985-t*.18)-.115,.06);d=smin(d,length(c-k*.985+t*.18)-.10,.06);r=U(r,vec2(d,3));}return r;}
+void paint(float id,vec3 p,vec3 n,vec3 rd,inout vec3 al,inout vec3 em,inout float gl){if(id<1.5){vec3 q=g(p);float h=fbm(q*.95+3.1,4),s=smoothstep(.0,.03,h);al=mix(vec3(.07,.36,.82),mix(vec3(.92,.80,.50),mix(vec3(.28,.66,.30),vec3(.50,.78,.34),smoothstep(-.1,.3,nz(q*5.))),smoothstep(.02,.06,h)),s);gl=mix(.9,.1,s);}else if(id<2.5)al=vec3(.10,.44,.24);else{al=vec3(1.);gl=.05;em=vec3(.10,.12,.18);}}
+vec3 back(vec3 rd,vec2 uv){vec3 o=uRo;float b=dot(o,rd),d=sqrt(max(0.,dot(o,o)-b*b));return night(rd,vec3(.03,.07,.17))+meteors(uv,uT,4,51.)*1.2+vec3(.12,.42,1.1)*exp(-max(d-1.28,0.)*3.4)*.75+vec3(1.3,.75,.35)*pow(max(dot(rd,normalize(vec3(-.62,.42,-.66))),0.),50.)*.7;}

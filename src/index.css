@@ -1,0 +1,111 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+@import '@fontsource-variable/fredoka';
+
+@custom-variant dark (&:is(.dark *));
+/* small screens, and phones held sideways */
+@custom-variant phone (@media (width <= 600px));
+@custom-variant short (@media (height <= 480px));
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: 'Fredoka Variable', ui-rounded, system-ui, sans-serif;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* ORBIT only has a night sky, so there is one set of colours. */
+:root {
+  color-scheme: dark;
+  --background: #070d24;
+  --foreground: #fff8ec;
+  --card: #101a3f;
+  --card-foreground: #fff8ec;
+  --popover: #101a3f;
+  --popover-foreground: #fff8ec;
+  --primary: #ffc93c;
+  --primary-foreground: #101a3f;
+  --secondary: #26336b;
+  --secondary-foreground: #fff8ec;
+  --muted: #26336b;
+  --muted-foreground: #c9cfee;
+  --accent: #26336b;
+  --accent-foreground: #fff8ec;
+  --destructive: #ff7a6b;
+  --border: #ffffff26;
+  --input: #ffffff33;
+  --ring: #ffc93c;
+  --radius: 1rem;
+  /* the space at the left and right of the page */
+  --gutter: max(4vw, 20px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply bg-background font-sans;
+    scrollbar-width: none;
+  }
+  html::-webkit-scrollbar {
+    display: none;
+  }
+  body {
+    @apply bg-background text-[18px] leading-[1.4] text-foreground phone:text-[17px] short:text-[16px];
+    overflow-x: clip;
+  }
+  :focus-visible {
+    @apply outline-3 outline-offset-3 outline-ring;
+  }
+}
+
+/* darkens the corner behind the words, and the top and bottom edges */
+@utility vignette {
+  background:
+    linear-gradient(#070d2499, #070d2400 110px),
+    radial-gradient(ellipse 620px 330px at 0 100%, #070d24c9, #070d2480 55%, #070d2400),
+    linear-gradient(#070d2400 calc(100% - 110px), #070d2480);
+}
+
+@utility vignette-still {
+  background: radial-gradient(ellipse 620px 400px at 0 100%, #070d24d9, #070d2400);
+}
+
+/* keeps words readable over any picture */
+@utility night-shadow {
+  text-shadow:
+    0 1px 3px #070d24,
+    0 0 14px #070d24,
+    0 0 26px #070d24;
+}
+
+/* a round hole in an element. animations/iris.ts opens and closes it */
+@utility iris {
+  --iris: -1vmax;
+  mask-image: radial-gradient(circle at 50% 45%, #0000 var(--iris), #000 calc(var(--iris) + 1px));
+}
